@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-11-20",
-  "lastTopic": "jpa-hibernate",
-  "lastFile": "jpa-hibernate/2026-11-20-locking-and-optimistic-pessimistic.md",
-  "nextIndex": 5,
+  "lastDate": "2026-11-23",
+  "lastTopic": "sql",
+  "lastFile": "sql/2026-11-23-cte-window-function.md",
+  "nextIndex": 6,
   "topics": [
     "java-core",
     "collections",
