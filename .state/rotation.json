@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-11-23",
-  "lastTopic": "sql",
-  "lastFile": "sql/2026-11-23-cte-window-function.md",
-  "nextIndex": 6,
+  "lastDate": "2026-11-26",
+  "lastTopic": "kafka",
+  "lastFile": "kafka/2026-11-26-partition-leader-replication.md",
+  "nextIndex": 7,
   "topics": [
     "java-core",
     "collections",
