@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-11-26",
-  "lastTopic": "kafka",
-  "lastFile": "kafka/2026-11-26-partition-leader-replication.md",
-  "nextIndex": 7,
+  "lastDate": "2026-11-27",
+  "lastTopic": "redis",
+  "lastFile": "redis/2026-11-27-redis-distributed-lock.md",
+  "nextIndex": 8,
   "topics": [
     "java-core",
     "collections",
