@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-11-27",
-  "lastTopic": "redis",
-  "lastFile": "redis/2026-11-27-redis-distributed-lock.md",
-  "nextIndex": 8,
+  "lastDate": "2026-11-30",
+  "lastTopic": "microservices",
+  "lastFile": "microservices/2026-11-30-transactional-outbox-pattern.md",
+  "nextIndex": 9,
   "topics": [
     "java-core",
     "collections",
