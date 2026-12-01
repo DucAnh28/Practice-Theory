@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-11-30",
-  "lastTopic": "microservices",
-  "lastFile": "microservices/2026-11-30-transactional-outbox-pattern.md",
-  "nextIndex": 9,
+  "lastDate": "2026-12-01",
+  "lastTopic": "jvm-gc",
+  "lastFile": "jvm-gc/2026-12-01-classloader-class-loading.md",
+  "nextIndex": 10,
   "topics": [
     "java-core",
     "collections",
