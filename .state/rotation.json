@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-12-01",
-  "lastTopic": "jvm-gc",
-  "lastFile": "jvm-gc/2026-12-01-classloader-class-loading.md",
-  "nextIndex": 10,
+  "lastDate": "2026-12-02",
+  "lastTopic": "system-design",
+  "lastFile": "system-design/2026-12-02-cqrs-event-sourcing.md",
+  "nextIndex": 11,
   "topics": [
     "java-core",
     "collections",
