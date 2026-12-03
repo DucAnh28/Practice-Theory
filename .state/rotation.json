@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-12-02",
-  "lastTopic": "system-design",
-  "lastFile": "system-design/2026-12-02-cqrs-event-sourcing.md",
-  "nextIndex": 11,
+  "lastDate": "2026-12-03",
+  "lastTopic": "security",
+  "lastFile": "security/2026-12-03-sql-injection-prevention.md",
+  "nextIndex": 12,
   "topics": [
     "java-core",
     "collections",
