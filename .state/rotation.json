@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-12-07",
-  "lastTopic": "messaging",
-  "lastFile": "messaging/2026-12-07-message-ack-prefetch-flow-control.md",
-  "nextIndex": 14,
+  "lastDate": "2026-12-08",
+  "lastTopic": "devops",
+  "lastFile": "devops/2026-12-08-kubernetes-probes-graceful-shutdown.md",
+  "nextIndex": 0,
   "topics": [
     "java-core",
     "collections",
