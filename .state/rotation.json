@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-12-10",
-  "lastTopic": "java-core",
-  "lastFile": "java-core/2026-12-10-sealed-classes-pattern-matching-switch.md",
-  "nextIndex": 1,
+  "lastDate": "2026-12-11",
+  "lastTopic": "collections",
+  "lastFile": "collections/2026-12-11-enumset-enummap.md",
+  "nextIndex": 2,
   "topics": [
     "java-core",
     "collections",
