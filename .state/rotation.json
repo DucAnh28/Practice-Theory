@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-12-11",
-  "lastTopic": "collections",
-  "lastFile": "collections/2026-12-11-enumset-enummap.md",
-  "nextIndex": 2,
+  "lastDate": "2026-12-14",
+  "lastTopic": "concurrency",
+  "lastFile": "concurrency/2026-12-14-reentrantlock-condition.md",
+  "nextIndex": 3,
   "topics": [
     "java-core",
     "collections",
