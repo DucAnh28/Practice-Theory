@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-12-16",
-  "lastTopic": "jpa-hibernate",
-  "lastFile": "jpa-hibernate/2026-12-16-hibernate-l1-l2-cache.md",
-  "nextIndex": 5,
+  "lastDate": "2026-12-17",
+  "lastTopic": "sql",
+  "lastFile": "sql/2026-12-17-keyset-pagination-vs-offset.md",
+  "nextIndex": 6,
   "topics": [
     "java-core",
     "collections",
