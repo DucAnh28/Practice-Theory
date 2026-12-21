@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-12-17",
-  "lastTopic": "sql",
-  "lastFile": "sql/2026-12-17-keyset-pagination-vs-offset.md",
-  "nextIndex": 6,
+  "lastDate": "2026-12-21",
+  "lastTopic": "kafka",
+  "lastFile": "kafka/2026-12-21-consumer-rebalance-assignor.md",
+  "nextIndex": 7,
   "topics": [
     "java-core",
     "collections",
