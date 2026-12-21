@@ -1,0 +1,63 @@
+name: Java note gate
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  merge:
+    if: github.repository == 'DucAnh28/Practice-Theory' && github.event.pull_request.user.login == 'DucAnh28' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'feature/') && endsWith(github.head_ref, '-java-note') && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify rotation and merge exact head without checking out PR code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: Asia/Ho_Chi_Minh
+          NUMBER: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: python
+        run: |
+          import json, os, re, subprocess
+          from datetime import date
+
+          def api(route, *args):
+              return json.loads(subprocess.check_output(['gh','api','repos/DucAnh28/Practice-Theory/'+route,*args]))
+
+          def require(ok):
+              if not ok:
+                  raise SystemExit('Manual review required')
+
+          def validate(branch, files, old, new, today):
+              require(branch == f'feature/{today}-java-note' and today > old['lastDate'])
+              require(date.fromisoformat(today).weekday() < 5)
+              topics, index = old['topics'], old['nextIndex']
+              topic = topics[index]
+              note = new['lastFile']
+              require(re.fullmatch(re.escape(topic+'/'+today)+r'-[a-z0-9]+(?:-[a-z0-9]+)*[.]md', note))
+              expected = dict(old, lastDate=today, lastTopic=topic, lastFile=note, nextIndex=(index+1)%len(topics))
+              require(json.dumps(new,sort_keys=True)==json.dumps(expected,sort_keys=True))
+              require(len(files)==2 and {f['filename']:f['status'] for f in files} == {note:'added','.state/rotation.json':'modified'})
+
+          route = 'pulls/'+os.environ['NUMBER']
+          p = api(route)
+          head, base = p['head']['sha'], p['base']['sha']
+          require(p['state']=='open' and not p['draft'] and p['user']['login']=='DucAnh28')
+          require(p['head']['repo']['full_name']=='DucAnh28/Practice-Theory' and p['base']['ref']=='main')
+          require(head==os.environ['HEAD_SHA'] and p['changed_files']==2 and p['commits']==1)
+          require(api('git/commits/'+head)['parents'][0]['sha']==base)
+          require(api('git/ref/heads/main')['object']['sha']==base)
+          files = api(route+'/files')
+          def state(sha):
+              return api('contents/.state/rotation.json?ref='+sha,'-H','Accept: application/vnd.github.raw+json')
+          old, new = state(base), state(head)
+          validate(p['head']['ref'],files,old,new,date.today().isoformat())
+          root = api('git/trees/'+api('git/commits/'+head)['tree']['sha'])['tree']
+          for name in [new['lastFile'],'.state/rotation.json']:
+              directory, filename = name.split('/')
+              subtree = next(x['sha'] for x in root if x['path']==directory and x['type']=='tree')
+              tree = api('git/trees/'+subtree)['tree']
+              require(any(x['path']==filename and x['mode']=='100644' and 0<x['size']<=131072 for x in tree))
+          require(api(route+'/merge','-X','PUT','-f','sha='+head,'-f','merge_method=merge')['merged'])
