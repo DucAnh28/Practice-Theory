@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-12-21",
-  "lastTopic": "kafka",
-  "lastFile": "kafka/2026-12-21-consumer-rebalance-assignor.md",
-  "nextIndex": 7,
+  "lastDate": "2026-12-22",
+  "lastTopic": "redis",
+  "lastFile": "redis/2026-12-22-redis-pipeline-transaction.md",
+  "nextIndex": 8,
   "topics": [
     "java-core",
     "collections",
