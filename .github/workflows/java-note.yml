@@ -1,6 +1,6 @@
 name: Java note gate
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
 permissions:
@@ -8,7 +8,7 @@ permissions:
   pull-requests: write
 jobs:
   merge:
-    if: github.repository == 'DucAnh28/Practice-Theory' && github.event.pull_request.user.login == 'DucAnh28' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'feature/') && endsWith(github.head_ref, '-java-note') && !github.event.pull_request.draft
+    if: github.repository == 'DucAnh28/Practice-Theory' && github.event.pull_request.user.login == 'DucAnh28' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'feature/') && endsWith(github.event.pull_request.head.ref, '-java-note') && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -60,4 +60,8 @@ jobs:
               subtree = next(x['sha'] for x in root if x['path']==directory and x['type']=='tree')
               tree = api('git/trees/'+subtree)['tree']
               require(any(x['path']==filename and x['mode']=='100644' and 0<x['size']<=131072 for x in tree))
+          import base64
+          note = api('contents/'+new['lastFile']+'?ref='+head)
+          content = base64.b64decode(note['content']).decode()
+          require(re.findall(r'^## ([0-9]+)[.)]', content, re.M)==list('12345678'))
           require(api(route+'/merge','-X','PUT','-f','sha='+head,'-f','merge_method=merge')['merged'])
