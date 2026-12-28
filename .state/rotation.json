@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-12-23",
-  "lastTopic": "microservices",
-  "lastFile": "microservices/2026-12-23-distributed-tracing-opentelemetry.md",
-  "nextIndex": 9,
+  "lastDate": "2026-12-28",
+  "lastTopic": "jvm-gc",
+  "lastFile": "jvm-gc/2026-12-28-jit-compiler-deoptimization.md",
+  "nextIndex": 10,
   "topics": [
     "java-core",
     "collections",
