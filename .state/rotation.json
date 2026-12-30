@@ -1,8 +1,8 @@
 {
-  "lastDate": "2026-12-29",
-  "lastTopic": "system-design",
-  "lastFile": "system-design/2026-12-29-cursor-pagination.md",
-  "nextIndex": 11,
+  "lastDate": "2026-12-30",
+  "lastTopic": "security",
+  "lastFile": "security/2026-12-30-idor-object-level-authorization.md",
+  "nextIndex": 12,
   "topics": [
     "java-core",
     "collections",
